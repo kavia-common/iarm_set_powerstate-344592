@@ -20,17 +20,17 @@ EXECUTABLE = SetPowerState
 
 ifeq ($(USE_IARM),y)
 	IARM        = $(COMBINED_ROOT)/iarm
-	IARM_CFLAGS = -I$(IARM)/  -I$(DFB_ROOT)/usr/local/include/directfb 
-	IARM_LDFLAGS=-L$(IARM)/install/lib -L$(DFB_LIB)
+	IARM_CFLAGS = -I$(IARM)/   
+	IARM_LDFLAGS=-L$(IARM)/install/lib 
 
 ifeq ($(PLATFORM_SOC), broadcom)
 	IARM_LIBS = -lnexus
 endif
 
 ifeq ($(USE_DBUS),y)
-       IARM_LIBS += -ldirect -ldbus-1 -lstdc++ -lfusion -lUIIARM -lpthread
+       IARM_LIBS +=  -ldbus-1 -lstdc++ -lUIIARM -lpthread
 else
-        IARM_LIBS += -ldirect -lfusiondale -lfusion -lUIIARM -lpthread
+        IARM_LIBS += -lfusiondale -lUIIARM -lpthread
 endif
 	OBJS=iARM_SetPowerStatus
 endif
@@ -38,18 +38,18 @@ endif
 ifeq ($(USE_IARM_BUS),y)
 	IARM        = $(COMBINED_ROOT)/iarmbus
 	IARM_MGR    = $(COMBINED_ROOT)/iarmmgrs
-	IARM_CFLAGS = -I$(IARM)/core/include -I$(DFB_ROOT)/usr/local/include/directfb 
+	IARM_CFLAGS = -I$(IARM)/core/include  
 	IARM_CFLAGS += -I$(IARM_MGR)/generic/power/include -I$(IARM)/core/ -I$(IARM_MGR)/generic/hal/include
-	IARM_LDFLAGS=-L$(IARM)/install/ -L$(DFB_LIB) -L$(OPENSOURCE_BASE)/lib  -L$(GLIB_LIBRARY_PATH)/
+	IARM_LDFLAGS=-L$(IARM)/install/ -L$(OPENSOURCE_BASE)/lib  -L$(GLIB_LIBRARY_PATH)/
 
 ifeq ($(PLATFORM_SOC), broadcom)
 	IARM_LIBS = -lnexus
 endif
 
 ifeq ($(USE_DBUS),y)
-       IARM_LIBS += -ldirect -ldbus-1 -lstdc++ -lfusion -lIARMBus -lpthread
+       IARM_LIBS += -ldbus-1 -lstdc++ -lIARMBus -lpthread
 else
-        IARM_LIBS += -ldirect -lfusiondale -lfusion -lIARMBus -lpthread 
+        IARM_LIBS += -lfusiondale -lIARMBus -lpthread 
 endif
 	OBJS=IARM_BUS_SetPowerStatus
 endif
